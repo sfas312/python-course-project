@@ -1,0 +1,20 @@
+{
+  "target_order": [
+    "Insufficient_Weight",
+    "Normal_Weight",
+    "Overweight_Level_I",
+    "Overweight_Level_II",
+    "Obesity_Type_I",
+    "Obesity_Type_II",
+    "Obesity_Type_III"
+  ],
+  "target_labels_zh": {
+    "Insufficient_Weight": "体重不足",
+    "Normal_Weight": "正常体重",
+    "Overweight_Level_I": "超重一级",
+    "Overweight_Level_II": "超重二级",
+    "Obesity_Type_I": "肥胖一型",
+    "Obesity_Type_II": "肥胖二型",
+    "Obesity_Type_III": "肥胖三型"
+  }
+}

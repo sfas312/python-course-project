@@ -1,0 +1,340 @@
+{
+  "fields": [
+    {
+      "name": "Age",
+      "label": "年龄",
+      "type": "number",
+      "min": 14.0,
+      "max": 61.0,
+      "mean": 24.313,
+      "step": 0.1
+    },
+    {
+      "name": "Height",
+      "label": "身高",
+      "type": "number",
+      "min": 1.45,
+      "max": 1.98,
+      "mean": 1.702,
+      "step": 0.01
+    },
+    {
+      "name": "Weight",
+      "label": "体重",
+      "type": "number",
+      "min": 39.0,
+      "max": 173.0,
+      "mean": 86.586,
+      "step": 0.01
+    },
+    {
+      "name": "FCVC",
+      "label": "蔬菜摄入频率",
+      "type": "number",
+      "min": 1.0,
+      "max": 3.0,
+      "mean": 2.419,
+      "step": 0.1
+    },
+    {
+      "name": "NCP",
+      "label": "每日主餐次数",
+      "type": "number",
+      "min": 1.0,
+      "max": 4.0,
+      "mean": 2.686,
+      "step": 0.1
+    },
+    {
+      "name": "CH2O",
+      "label": "每日饮水量",
+      "type": "number",
+      "min": 1.0,
+      "max": 3.0,
+      "mean": 2.008,
+      "step": 0.1
+    },
+    {
+      "name": "FAF",
+      "label": "每周运动频率",
+      "type": "number",
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 1.01,
+      "step": 0.1
+    },
+    {
+      "name": "TUE",
+      "label": "每日电子设备使用时间",
+      "type": "number",
+      "min": 0.0,
+      "max": 2.0,
+      "mean": 0.658,
+      "step": 0.1
+    },
+    {
+      "name": "Gender",
+      "label": "性别",
+      "type": "select",
+      "options": [
+        {
+          "value": "Female",
+          "label": "女"
+        },
+        {
+          "value": "Male",
+          "label": "男"
+        }
+      ],
+      "default": "Female"
+    },
+    {
+      "name": "family_history_with_overweight",
+      "label": "家族超重史",
+      "type": "select",
+      "options": [
+        {
+          "value": "no",
+          "label": "否"
+        },
+        {
+          "value": "yes",
+          "label": "是"
+        }
+      ],
+      "default": "no"
+    },
+    {
+      "name": "FAVC",
+      "label": "是否经常摄入高热量食物",
+      "type": "select",
+      "options": [
+        {
+          "value": "no",
+          "label": "否"
+        },
+        {
+          "value": "yes",
+          "label": "是"
+        }
+      ],
+      "default": "no"
+    },
+    {
+      "name": "CAEC",
+      "label": "两餐之间进食频率",
+      "type": "select",
+      "options": [
+        {
+          "value": "Always",
+          "label": "总是"
+        },
+        {
+          "value": "Frequently",
+          "label": "经常"
+        },
+        {
+          "value": "Sometimes",
+          "label": "有时"
+        },
+        {
+          "value": "no",
+          "label": "否"
+        }
+      ],
+      "default": "Always"
+    },
+    {
+      "name": "SMOKE",
+      "label": "是否吸烟",
+      "type": "select",
+      "options": [
+        {
+          "value": "no",
+          "label": "否"
+        },
+        {
+          "value": "yes",
+          "label": "是"
+        }
+      ],
+      "default": "no"
+    },
+    {
+      "name": "SCC",
+      "label": "是否监测热量摄入",
+      "type": "select",
+      "options": [
+        {
+          "value": "no",
+          "label": "否"
+        },
+        {
+          "value": "yes",
+          "label": "是"
+        }
+      ],
+      "default": "no"
+    },
+    {
+      "name": "CALC",
+      "label": "饮酒频率",
+      "type": "select",
+      "options": [
+        {
+          "value": "Always",
+          "label": "总是"
+        },
+        {
+          "value": "Frequently",
+          "label": "经常"
+        },
+        {
+          "value": "Sometimes",
+          "label": "有时"
+        },
+        {
+          "value": "no",
+          "label": "否"
+        }
+      ],
+      "default": "Always"
+    },
+    {
+      "name": "MTRANS",
+      "label": "主要交通方式",
+      "type": "select",
+      "options": [
+        {
+          "value": "Automobile",
+          "label": "汽车"
+        },
+        {
+          "value": "Bike",
+          "label": "自行车"
+        },
+        {
+          "value": "Motorbike",
+          "label": "摩托车"
+        },
+        {
+          "value": "Public_Transportation",
+          "label": "公共交通"
+        },
+        {
+          "value": "Walking",
+          "label": "步行"
+        }
+      ],
+      "default": "Automobile"
+    }
+  ],
+  "raw_features": [
+    "Age",
+    "Height",
+    "Weight",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE",
+    "Gender",
+    "family_history_with_overweight",
+    "FAVC",
+    "CAEC",
+    "SMOKE",
+    "SCC",
+    "CALC",
+    "MTRANS"
+  ],
+  "model_features": [
+    "Age",
+    "Height",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE",
+    "BMI",
+    "Gender",
+    "family_history_with_overweight",
+    "FAVC",
+    "CAEC",
+    "SMOKE",
+    "SCC",
+    "CALC",
+    "MTRANS"
+  ],
+  "numeric_features": [
+    "Age",
+    "Height",
+    "Weight",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE",
+    "BMI"
+  ],
+  "categorical_features": [
+    "Gender",
+    "family_history_with_overweight",
+    "FAVC",
+    "CAEC",
+    "SMOKE",
+    "SCC",
+    "CALC",
+    "MTRANS"
+  ],
+  "target": "NObeyesdad",
+  "target_labels": [
+    {
+      "value": "Insufficient_Weight",
+      "label": "体重不足"
+    },
+    {
+      "value": "Normal_Weight",
+      "label": "正常体重"
+    },
+    {
+      "value": "Overweight_Level_I",
+      "label": "超重一级"
+    },
+    {
+      "value": "Overweight_Level_II",
+      "label": "超重二级"
+    },
+    {
+      "value": "Obesity_Type_I",
+      "label": "肥胖一型"
+    },
+    {
+      "value": "Obesity_Type_II",
+      "label": "肥胖二型"
+    },
+    {
+      "value": "Obesity_Type_III",
+      "label": "肥胖三型"
+    }
+  ],
+  "selected_numeric_features": [
+    "Age",
+    "Height",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE",
+    "BMI"
+  ],
+  "dropped_features": [
+    {
+      "feature": "Weight",
+      "feature_zh": "体重",
+      "kept": "BMI",
+      "kept_zh": "BMI指数",
+      "correlation": 0.9348
+    }
+  ],
+  "correlation_threshold": 0.9
+}

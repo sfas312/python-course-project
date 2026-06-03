@@ -1,0 +1,21 @@
+{
+  "name": "obesity-risk-visualization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "lucide-vue-next": "^0.468.0",
+    "vue": "^3.4.31"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.5",
+    "playwright": "^1.60.0",
+    "vite": "^5.3.3"
+  }
+}

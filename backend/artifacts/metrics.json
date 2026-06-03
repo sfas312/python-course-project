@@ -1,0 +1,172 @@
+{
+  "best_model": {
+    "name": "Random Forest",
+    "accuracy": 0.9693,
+    "precision_macro": 0.9718,
+    "recall_macro": 0.969,
+    "f1_macro": 0.9692
+  },
+  "models": [
+    {
+      "name": "Random Forest",
+      "accuracy": 0.9693,
+      "precision_macro": 0.9718,
+      "recall_macro": 0.969,
+      "f1_macro": 0.9692
+    },
+    {
+      "name": "Decision Tree",
+      "accuracy": 0.9669,
+      "precision_macro": 0.9668,
+      "recall_macro": 0.9659,
+      "f1_macro": 0.966
+    },
+    {
+      "name": "SVM",
+      "accuracy": 0.9551,
+      "precision_macro": 0.9539,
+      "recall_macro": 0.9536,
+      "f1_macro": 0.9537
+    },
+    {
+      "name": "Logistic Regression",
+      "accuracy": 0.8913,
+      "precision_macro": 0.8886,
+      "recall_macro": 0.8897,
+      "f1_macro": 0.8888
+    },
+    {
+      "name": "KNN",
+      "accuracy": 0.8298,
+      "precision_macro": 0.8287,
+      "recall_macro": 0.8242,
+      "f1_macro": 0.8162
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "Insufficient_Weight",
+      "Normal_Weight",
+      "Overweight_Level_I",
+      "Overweight_Level_II",
+      "Obesity_Type_I",
+      "Obesity_Type_II",
+      "Obesity_Type_III"
+    ],
+    "labels_zh": [
+      "体重不足",
+      "正常体重",
+      "超重一级",
+      "超重二级",
+      "肥胖一型",
+      "肥胖二型",
+      "肥胖三型"
+    ],
+    "values": [
+      [
+        53,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        57,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        52,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        57,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        68,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        59,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        64
+      ]
+    ]
+  },
+  "test_size": 423,
+  "train_size": 1688,
+  "random_state": 42,
+  "selected_numeric_features": [
+    "Age",
+    "Height",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE",
+    "BMI"
+  ],
+  "selected_features": [
+    "Age",
+    "Height",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE",
+    "BMI",
+    "Gender",
+    "family_history_with_overweight",
+    "FAVC",
+    "CAEC",
+    "SMOKE",
+    "SCC",
+    "CALC",
+    "MTRANS"
+  ],
+  "dropped_features": [
+    {
+      "feature": "Weight",
+      "feature_zh": "体重",
+      "kept": "BMI",
+      "kept_zh": "BMI指数",
+      "correlation": 0.9348
+    }
+  ],
+  "correlation_threshold": 0.9
+}

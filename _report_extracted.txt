@@ -1,0 +1,298 @@
+[P3] [Normal] 课程设计（Python）
+[P4] [Normal] 实践报告
+[P16] [Normal] 2026 年 6 月
+[P18] [Normal] 一、前言
+[P19] [Normal] 本次课程设计为《Python 程序设计与数据分析》课程的综合实践环节，课程要求学生以真实公开数据集为基础，完成从数据获取、数据清洗、探索性分析、机器学习建模、模型评估到前端可视化展示和模型预测调用的完整项目流程。本项目选题为“基于机器学习的肥胖风险等级预测与生活习惯可视化分析系统”，以 UCI Machine Learning Repository 发布的 Obesity Levels 数据集为研
+[P20] [Normal] 肥胖问题是现代公共健康管理中的重要议题。随着生活节奏加快、久坐行为增加和高热量饮食普遍化，肥胖已不再只是单一体重指标问题，而是与饮食结构、运动频率、家族史、日常出行方式、电子设备使用时间等因素共同相关的综合健康风险。传统肥胖评估主要依赖 BMI 指数和人工判断，虽然计算简单，但难以充分利用多维生活习惯数据。机器学习方法能够从多因素数据中学习非线性关系，并通过模型输出不同风险等级，为个人健康管理、生
+[P21] [Normal] 本系统采用 Python 数据分析与 Web 前后端分离开发方案。后端基于 Pandas、NumPy、Scikit-learn 和 Flask 完成数据处理、特征工程、模型训练、模型保存和 API 服务；前端基于 Vue3、Vite 和 ECharts 实现数据概览、交互式可视化、模型对比和肥胖等级预测界面。系统训练了逻辑回归、K 近邻、决策树、随机森林和支持向量机五类模型，并以宏平均 F1 值作
+[P22] [Normal] 二、系统概述
+[P23] [Normal] 2.1 现状描述
+[P24] [Normal] 当前肥胖风险评估常见做法是依据 BMI 或医生经验进行判断，但这种方式对生活习惯、运动频率、饮食模式等因素利用不足。随着健康管理数字化发展，利用机器学习模型对多维健康数据进行分类预测，已经成为辅助风险识别的重要方式。相比单一指标判断，机器学习模型可以综合身高、体重、年龄、家族超重史、高热量食物摄入、饮水量、运动频率、交通方式等变量，输出更细粒度的风险等级。
+[P25] [Normal] 2.2 系统目标
+[P26] [Normal] • 完成 UCI 肥胖等级公开数据集的读取、清洗、预处理和特征工程。
+[P27] [Normal] • 实现数据探索性分析，展示肥胖等级分布、交通方式分布、性别与等级交叉分布、数值特征相关性等图表。
+[P28] [Normal] • 构建 5 种机器学习分类模型，完成 Accuracy、Precision、Recall、F1 等指标对比。
+[P29] [Normal] • 保存最佳模型为 joblib 文件，并通过 Flask API 提供模型预测能力。
+[P30] [Normal] • 开发 Vue3 + ECharts 前端界面，实现图表交互和用户输入特征后的肥胖等级预测。
+[P31] [Normal] • 输出系统运行截图、模型评估结果和项目代码说明，为课程设计报告和答辩提供材料。
+[P32] [Normal] 2.3 开发方法
+[P33] [Normal] 本项目采用 Python 数据分析 + Flask 后端 API + Vue3 前端展示的前后端分离方案。后端使用 Pandas 读取 CSV 数据并完成 BMI 衍生特征构造，使用 Scikit-learn 中的 ColumnTransformer、StandardScaler 和 OneHotEncoder 构建预处理流水线，再结合多种分类算法训练模型。前端使用 Vue3 的响应式数据机制和 
+[P34] [Normal] 2.4 开发计划（一周日程）
+[P35] [Normal] 2.5 小组分工表
+[P36] [Normal] 三、系统分析
+[P37] [Normal] 3.1 功能分析
+[P38] [Normal] • 数据预处理模块：读取 CSV 数据，检查缺失值，新增 BMI 特征，完成数值和类别变量划分。
+[P39] [Normal] • 探索性分析模块：统计肥胖等级分布、交通方式分布、性别交叉分布、数值特征相关性。
+[P40] [Normal] • 模型训练模块：训练 5 种分类模型，按宏平均 F1 值选择最佳模型并保存。
+[P41] [Normal] • 模型评估模块：输出 Accuracy、Precision、Recall、F1 和混淆矩阵。
+[P42] [Normal] • Web 可视化模块：通过 ECharts 展示动态图表，支持下拉框和滑块控制图表更新。
+[P43] [Normal] • 预测服务模块：用户输入身体指标和生活习惯后，前端调用 /api/predict 返回预测等级和概率。
+[P44] [Normal] 3.2 结构分析
+[P45] [Normal] 项目整体流程为：数据集获取 → 数据读取与清洗 → BMI 衍生特征构造 → 冗余特征筛选 → 数值特征标准化与类别特征 One-Hot 编码 → 多模型训练与评估 → 保存最佳模型 → Flask 后端 API 开发 → Vue3 前端图表展示 → 前端调用后端预测接口 → 系统测试与截图整理。该流程覆盖了数据分析和机器学习项目的主要环节，也符合课程设计对全栈数据分析系统的要求。
+[P46] [Normal] 3.3 数据集分析
+[P47] [Normal] 本项目使用 UCI Machine Learning Repository 中的 Estimation of Obesity Levels Based On Eating Habits and Physical Condition 数据集。数据文件为 ObesityDataSet_raw_and_data_sinthetic.csv，共 2111 条样本，原始字段 17 列，其中 16 个输入特征
+[P48] [Normal] 核心字段包括 Gender、Age、Height、Weight、family_history_with_overweight、FAVC、FCVC、NCP、CAEC、SMOKE、CH2O、SCC、FAF、TUE、CALC、MTRANS 等。其中 Age、Height、Weight、FCVC、NCP、CH2O、FAF、TUE 为数值型特征，其余为类别型生活习惯或背景变量。
+[P49] [Normal] 四、系统设计
+[P50] [Normal] 4.1 功能模块设计
+[P51] [Normal] 4.2 机器学习模型设计
+[P52] [Normal] 1、逻辑回归 Logistic Regression：通过线性决策边界和 softmax 概率进行多分类预测，训练速度快，可解释性较好，适合作为基线模型。
+[P53] [Normal] 2、K 近邻 KNN：根据样本在特征空间中的距离寻找邻近样本并投票分类，原理直观，但对特征尺度和样本分布较敏感。
+[P54] [Normal] 3、决策树 Decision Tree：通过树形规则递归划分特征空间，能够处理非线性关系，解释性较强，但单棵树容易过拟合。
+[P55] [Normal] 4、随机森林 Random Forest：由多棵决策树集成投票得到结果，具有较强泛化能力和抗过拟合能力，适合本项目混合特征数据。
+[P56] [Normal] 5、支持向量机 SVM：利用核函数在高维空间寻找分类间隔，适合中小规模复杂边界分类问题，但训练和概率输出成本较高。
+[P57] [Normal] 4.3 特征工程设计
+[P58] [Normal] 本项目首先对原始数据进行缺失值检查，结果显示全表缺失值为 0。随后新增 BMI 衍生特征，计算公式为 BMI = Weight / Height²，用于补充体重与身高之间的组合信息。考虑到 BMI 与 Weight 存在较强相关性，系统使用数值特征相关性矩阵进行冗余特征筛选，当相关系数大于 0.9 时删除冗余特征。当前 Weight 与 BMI 的相关系数为 0.9348，因此训练阶段删除 Wei
+[P59] [Normal] 模型输入特征经过 ColumnTransformer 统一处理：对 Age、Height、FCVC、NCP、CH2O、FAF、TUE、BMI 等数值特征使用 StandardScaler 标准化；对 Gender、family_history_with_overweight、FAVC、CAEC、SMOKE、SCC、CALC、MTRANS 等类别特征使用 OneHotEncoder 编码。该处理方式
+[P60] [Normal] 4.4 前端交互设计
+[P61] [Normal] 前端页面采用 Vue3 单页应用结构，侧边栏提供首页概览、数据预览、数据可视化、模型对比、等级预测和 API 测试六个功能入口。数据可视化页面设置了三个交互控件：类别维度下拉框、最小样本量滑块和数值特征下拉框。用户改变控件后，图表会基于响应式数据自动更新，实现模板要求的交互式图表展示。
+[P62] [Normal] 预测页面根据后端 /api/feature-schema 接口动态生成表单字段，包括年龄、身高、体重、蔬菜摄入频率、主餐次数、饮水量、运动频率、电子设备使用时间以及多个生活习惯类别选项。用户点击“开始预测”后，前端向 /api/predict 发送 POST 请求，后端加载最佳模型 best_model.joblib 返回预测等级、BMI 指数和七类概率分布，前端再以结果卡片和概率柱状图形式展示。
+[P63] [Normal] 五、系统实现
+[P64] [Normal] 5.1 开发工具与环境
+[P65] [Normal] 5.2 运行结果截图
+[P67] [Normal] 图5-1 数据预处理后的数据表截图
+[P69] [Normal] 图5-2 探索性分析相关性热力图
+[P71] [Normal] 图5-3 后端 API 测试截图
+[P73] [Normal] 图5-4 前端交互式可视化图表截图
+[P75] [Normal] 图5-5 模型预测界面（输入特征前）
+[P77] [Normal] 图5-6 模型预测界面（预测结果后）
+[P78] [Normal] 5.3 后端 API 实现
+[P79] [Normal] 5.4 模型准确度对比分析
+[P80] [Normal] 5.4.1 评估指标
+[P81] [Normal] 本次任务为多分类任务，目标变量为 NObeyesdad，共 7 个类别。模型评估采用 Accuracy、Precision macro、Recall macro 和 F1 macro。其中宏平均指标对每个类别同等看待，能够更公平地反映多分类模型在不同肥胖等级上的综合表现。本项目以 F1 macro 作为选择最佳模型的主要依据。
+[P82] [Normal] 5.4.2 模型结果对比表
+[P84] [Normal] 图5-7 模型准确度与 F1 值对比图
+[P85] [Normal] 5.4.3 结果分析
+[P86] [Normal] 从模型评估结果看，随机森林模型综合表现最优，测试集 Accuracy 为 0.9693，Precision macro 为 0.9718，Recall macro 为 0.9690，F1 macro 为 0.9692。决策树和 SVM 的表现也较好，但随机森林通过多棵树集成降低了单棵树过拟合风险，能够更稳定地处理类别变量编码后的高维特征，因此最终被选为预测接口使用的最佳模型。
+[P87] [Normal] 混淆矩阵显示，模型在体重不足、肥胖二型和肥胖三型等类别上的识别效果较好，误判主要集中在正常体重、超重一级、超重二级等相邻等级之间。这种误判具有一定合理性，因为相邻体重等级在身体指标和生活习惯上边界较接近。整体来看，模型已能较准确地学习身体指标、饮食行为和生活方式与肥胖等级之间的关系。
+[P88] [Normal] 六、收获和体会
+[P89] [Normal] 通过本次课程设计，我完成了一个较完整的数据分析与机器学习应用系统。项目从公开数据集入手，经过数据读取、缺失值检查、BMI 衍生特征构造、相关性冗余特征筛选、数值标准化、类别编码、多模型训练、模型评估、模型保存、后端 API 开发和前端可视化展示等环节，最终实现了可运行的肥胖风险等级预测系统。系统训练了 5 种分类模型，并以宏平均 F1 值选择随机森林作为最优模型，测试集 F1 macro 达到 0
+[P90] [Normal] 在开发过程中，我进一步熟悉了 Pandas 在数据处理中的应用，理解了不同类型特征在机器学习模型中的处理方式。数值特征需要标准化以消除量纲影响，类别特征需要 One-Hot 编码才能被模型识别；同时，BMI 这种衍生特征能够把身高和体重之间的组合关系表达得更直接。通过对 Weight 和 BMI 的相关性分析，我也认识到特征工程不仅是增加特征，也包括删除高度冗余特征，以减少多重共线性对模型训练的干
+[P91] [Normal] 前后端联调部分让我理解了数据分析项目从模型到应用的落地过程。后端不仅要训练模型，还需要提供稳定的 JSON 接口、参数校验和模型加载逻辑；前端不仅要展示结果，还要通过交互控件提升用户理解数据的效率。本项目仍有改进空间，例如可以加入网格搜索或交叉验证进一步调参，增加模型解释性分析，或引入更多真实健康数据提高泛化能力。但从课程设计角度看，本系统已经完整覆盖数据分析、机器学习、Web 可视化和模型预测调
+[P92] [Normal] 七、附录：系统代码
+[P93] [Normal] 说明：个人信息暂未填写，代码命名后缀可在提交前将占位符 xxx 替换为本人学号后三位。完整可运行项目已保存在当前目录，以下列出后端、前端关键文件内容和核心代码。运行方式见 README.md。
+[P94] [Normal] 附录 A.1 后端训练脚本 train_models.py
+[P95] [Normal] from __future__ import annotations
+
+import json
+import os
+
+import joblib
+import pandas as pd
+
+os.environ.setdefault("LOKY_MAX_CPU_COUNT", "4")
+
+from sklearn.compose import ColumnTransformer
+from sklea
+[P96] [Normal] select_numeric_features,
+)
+from model_service import (
+    LABEL_MAPPING_PATH,
+    METRICS_PATH,
+    MODEL_PATH,
+    SCHEMA_PATH,
+    save_json,
+)
+
+
+RANDOM_STATE = 42
+
+
+def make_preprocessor(numeric_f
+[P97] [Normal] ),
+        "SVM": SVC(kernel="rbf", C=4.0, gamma="scale", probability=True, class_weight="balanced", random_state=RANDOM_STATE),
+    }
+
+
+def evaluate_model(y_true: pd.Series, y_pred: pd.Series) -> dic
+[P98] [Normal] ("classifier", estimator),
+            ]
+        )
+        pipeline.fit(X_train, y_train)
+        y_pred = pipeline.predict(X_test)
+        metrics = evaluate_model(y_test, y_pred)
+        model_resul
+[P99] [Normal] schema["dropped_features"] = dropped_features
+    schema["correlation_threshold"] = 0.9
+    label_mapping = {
+        "target_order": TARGET_ORDER,
+        "target_labels_zh": TARGET_LABELS_ZH,
+    }
+
+[P100] [Normal] 附录 A.2 后端 API 入口 app.py
+[P101] [Normal] from __future__ import annotations
+
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+
+from data_service import chart_payload, dataframe_overview, load_dataset, preview_payload
+fro
+[P102] [Normal] return jsonify(chart_payload(df))
+
+
+@app.get("/api/models")
+def models():
+    return jsonify(metrics_payload())
+
+
+@app.get("/api/feature-schema")
+def feature_schema():
+    return jsonify(schema_payloa
+[P103] [Normal] ],
+            "curl_examples": [
+                "curl http://127.0.0.1:5000/api/overview",
+                "curl http://127.0.0.1:5000/api/data-preview?limit=5",
+            ],
+        }
+    )
+
+
+@ap
+[P104] [Normal] 附录 A.3 后端数据服务 data_service.py
+[P105] [Normal] from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+DATA
+[P106] [Normal] ]
+
+DERIVED_NUMERIC_FEATURES = ["BMI"]
+RAW_FEATURES = RAW_NUMERIC_FEATURES + RAW_CATEGORICAL_FEATURES
+MODEL_NUMERIC_FEATURES = RAW_NUMERIC_FEATURES + DERIVED_NUMERIC_FEATURES
+MODEL_FEATURES = MODEL_NUM
+[P107] [Normal] "NObeyesdad": "肥胖等级",
+    "BMI": "BMI指数",
+}
+
+CATEGORY_LABELS_ZH = {
+    "Female": "女",
+    "Male": "男",
+    "yes": "是",
+    "no": "否",
+    "Always": "总是",
+    "Frequently": "经常",
+    "Sometimes": "有时"
+[P108] [Normal] def add_derived_features(df: pd.DataFrame) -> pd.DataFrame:
+    result = df.copy()
+    result["BMI"] = result["Weight"] / np.power(result["Height"], 2)
+    return result
+
+
+def to_zh_label(value: str) 
+[P109] [Normal] "max": round(float(series.max()), 3),
+                "mean": round(float(series.mean()), 3),
+                "step": step,
+            }
+        )
+    for feature in RAW_CATEGORICAL_FEATURES:
+       
+[P110] [Normal] 附录 A.4 前端主页面 App.vue（关键片段）
+[P111] [Normal] <template>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <Activity class="brand-icon" :size="24" />
+        <div>
+          <strong>肥胖风险预测</strong>
+          
+[P112] [Normal] </header>
+
+      <section v-if="loading" class="message-panel">数据加载中...</section>
+      <section v-else-if="error" class="message-panel error">{{ error }}</section>
+
+      <template v-else>
+        <s
+[P113] [Normal] <article class="table-panel wide">
+            <div class="section-title">
+              <ListChecks :size="18" />
+              <h2>模型训练与特征工程概况</h2>
+            </div>
+            <div class="summary
+[P114] [Normal] <div class="section-title">
+              <Table2 :size="18" />
+              <h2>数据预处理后表格预览</h2>
+            </div>
+            <div class="note-strip">
+              <span v-for="note in preview.not
+[P115] [Normal] <select v-model="vizCategory">
+                  <option
+                    v-for="item in charts.interactive_options?.category_dimensions"
+                    :key="item.value"
+                    :
+[P116] [Normal] 附录 A.5 Vite 代理配置 vite.config.js
+[P117] [Normal] import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:5
+
+=== 表格 0 (2行 x 2列) ===
+  Row0: ['', '']
+  Row1: ['成  绩', '']
+=== 表格 1 (3行 x 2列) ===
+  Row0: ['题   目', '基于机器学习的肥胖风险等级预测与生活习惯可视化分析系统']
+  Row1: ['学   号', '【请填写】']
+  Row2: ['姓   名', '【请填写】']
+=== 表格 2 (6行 x 2列) ===
+  Row0: ['日期', '任务']
+  Row1: ['6月1日', '确定选题，下载 UCI 肥胖等级数据集，完成项目目录规划和数据读取验证。']
+  Row2: ['6月2日', '完成缺失值检查、BMI 衍生特征构造、类别变量分析和初步 EDA。']
+  Row3: ['6月3日', '训练逻辑回归、KNN、决策树、随机森林、SVM 五种模型，保存最佳模型。']
+  Row4: ['6月4日', '开发 Flask API 与 Vue3 前端页面，实现 ECharts 图表和交互控件。']
+  Row5: ['6月5日', '完成预测表单、API 测试页、系统联调、截图整理和报告撰写。']
+=== 表格 3 (4行 x 3列) ===
+  Row0: ['成员姓名', '学号', '主要任务']
+  Row1: ['【请填写】', '【请填写】', '数据分析与建模：数据清洗、BMI 特征构造、模型训练与评估、导出 best_model.joblib。']
+  Row2: ['【请填写】', '【请填写】', '后端开发：Flask API、模型加载、预测接口、数据预览和模型指标接口。']
+  Row3: ['【请填写】', '【请填写】', '前端开发：Vue3 页面、ECharts 图表、交互控件、预测表单和截图整理。']
+=== 表格 4 (8行 x 3列) ===
+  Row0: ['目标类别', '中文含义', '样本数']
+  Row1: ['Insufficient_Weight', '体重不足', '272']
+  Row2: ['Normal_Weight', '正常体重', '287']
+  Row3: ['Overweight_Level_I', '超重一级', '290']
+  Row4: ['Overweight_Level_II', '超重二级', '290']
+  Row5: ['Obesity_Type_I', '肥胖一型', '351']
+  Row6: ['Obesity_Type_II', '肥胖二型', '297']
+  Row7: ['Obesity_Type_III', '肥胖三型', '324']
+=== 表格 5 (7行 x 3列) ===
+  Row0: ['模块名称', '核心功能', '实现技术']
+  Row1: ['数据预处理', '缺失值检查、BMI 构造、相关性筛选、特征划分', 'Pandas、NumPy']
+  Row2: ['特征工程', '数值标准化、类别 One-Hot 编码、冗余特征剔除', 'ColumnTransformer、StandardScaler、OneHotEncoder']
+  Row3: ['模型训练', '训练 5 种分类模型并选择最优模型', 'Scikit-learn Pipeline']
+  Row4: ['模型评估', '计算 Accuracy、Precision、Recall、F1 和混淆矩阵', 'sklearn.metrics']
+  Row5: ['后端 API', '提供数据、图表、模型、预测等 JSON 接口', 'Flask、Flask-CORS、joblib']
+  Row6: ['前端交互', '图表展示、控件联动、预测表单、API 测试', 'Vue3、Vite、ECharts']
+=== 表格 6 (7行 x 2列) ===
+  Row0: ['类别', '具体环境']
+  Row1: ['编程语言', 'Python 3.12、JavaScript']
+  Row2: ['开发工具', 'VS Code / Codex、PowerShell、浏览器']
+  Row3: ['后端框架', 'Flask 3.0.3、Flask-CORS 4.0.1']
+  Row4: ['数据分析与建模', 'Pandas 2.2.2、NumPy 1.26.4、Scikit-learn 1.5.1、joblib 1.4.2']
+  Row5: ['前端框架', 'Vue3、Vite、ECharts、lucide-vue-next']
+  Row6: ['运行方式', '后端 127.0.0.1:5000，前端 127.0.0.1:5173，Vite 代理 /api 到 Flask']
+=== 表格 7 (8行 x 3列) ===
+  Row0: ['接口', '方法', '功能']
+  Row1: ['/api/health', 'GET', '返回服务状态。']
+  Row2: ['/api/overview', 'GET', '返回样本量、字段数、缺失值、目标分布和最佳模型摘要。']
+  Row3: ['/api/data-preview', 'GET', '返回预处理后的前若干行数据，用于数据表格展示。']
+  Row4: ['/api/charts', 'GET', '返回 ECharts 所需图表数据和交互控件选项。']
+  Row5: ['/api/models', 'GET', '返回五种模型评估指标和最佳模型混淆矩阵。']
+  Row6: ['/api/feature-schema', 'GET', '返回预测表单字段、数值范围和类别选项。']
+  Row7: ['/api/predict', 'POST', '接收用户输入特征，返回肥胖等级预测和概率分布。']
+=== 表格 8 (6行 x 5列) ===
+  Row0: ['模型名称', 'Accuracy', 'Precision macro', 'Recall macro', 'F1 macro']
+  Row1: ['Random Forest', '0.9693', '0.9718', '0.9690', '0.9692']
+  Row2: ['Decision Tree', '0.9669', '0.9668', '0.9659', '0.9660']
+  Row3: ['SVM', '0.9551', '0.9539', '0.9536', '0.9537']
+  Row4: ['Logistic Regression', '0.8913', '0.8886', '0.8897', '0.8888']
+  Row5: ['KNN', '0.8298', '0.8287', '0.8242', '0.8162']
